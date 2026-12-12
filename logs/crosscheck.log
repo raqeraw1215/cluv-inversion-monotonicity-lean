@@ -1,0 +1,6 @@
+python scripts/crosscheck.py
+Table contains 7942 counts for lengths 0..16.
+Independent generator agrees at all 1762 entries for lengths 0..11.
+Compared 6701 consecutive-length coefficients, no failures.
+Verified 1092 leading and 1456 corrected coefficients at depths 2..n-1.
+All checks passed.

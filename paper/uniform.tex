@@ -1,0 +1,143 @@
+\input{edge}
+
+\begin{lemma}\label{lem:largei}
+Suppose $n/2<i\le n-1$, $L=n-i-2$, $g=n+1$ and $x^n\le g^{-1000}$
+with $0<x<1$ and $n$ large. There is a signed series $V$ such that
+coefficientwise
+\[
+ \Delta_{n,i}\ \ge\
+ q^{n-1}P\big((3+2q)P+qU_{L+1}-U_L\big)+V,\qquad
+ \|V\|_x\le g^{125} x^{n-1+\lfloor n/2\rfloor-12}P(x)^2 .
+\]
+\end{lemma}
+\begin{proof}
+In the sharper estimate of Lemma~\ref{lem:err} apply
+Lemma~\ref{lem:edge} to $W_i$ with $N=n-r$, $j=i-1-r$.
+Here $N-j-3=L$ is constant. The total error is at most
+$g^{11}x^{2n-5}P(x)^2$ and the retained expression is
+\[
+ q^{n-1}\big((1-q)P+qU_{L+1}-U_L\big)
+             \sum_{r=0}^{i-2}q^rG(r,n-3).
+\]
+Replacing the sum by $P$ costs at most
+$g^4 x^{\lfloor n/2\rfloor-2}P(x)$ in the sum itself.
+Indeed $\sum_{r=0}^{i-2}q^rP_{\le r}=P_{\le i-2}$ by removing
+a column of height $r$ from partitions with exactly $r$ rows.
+A missing width requires a part at least $n-2$ and the remaining
+tail of the sum costs at most $g x^{i-1}P(x)$.
+The norm of the bracket before that sum is at most $4gP(x)$.
+
+Likewise the leading first-rank series, including its truncation as
+in the proof of \eqref{eq:growing}, may be replaced by
+$2q^{n-1}(1+q)P^2$, using
+$P(x)-P_{\le j}(x)\le g x^{j+1}P(x)$. For the last summand of
+\eqref{eq:first} take only direct sums of a $132$-avoider of length
+$\lfloor n/2\rfloor$ and a $213$-avoider of the remaining length.
+They are admissible since $i-1\ge\lfloor n/2\rfloor$, and the
+fixed split is injective. The two factors count staircase partitions.
+The resulting lower bound differs from $q^nP^2$ by a series of norm
+at most $2g^4 x^{n+\lfloor n/2\rfloor}P(x)^2$. Combining all errors
+gives the claim.
+\end{proof}
+
+\section{A low-inversion interval common to all depths}
+
+\begin{theorem}\label{thm:uniform}
+There exist absolute constants $D_0,n_0$ such that for every
+$n\ge n_0$, every $i\ge1$ and every integer
+\[
+ n-1+D_0\le k\le\left(\frac{n}{5000\log(n+1)}\right)^2,
+\]
+one has $c_i(n+1,k)>c_i(n,k)$.
+\end{theorem}
+
+The lower cutoff here concerns the difference $D=k-n+1$.
+It is independent of $i$ and $n$. In particular the theorem applies
+whenever $D$ tends to infinity within this interval's upper bound.
+We do not derive a numerical value of $D_0$.
+
+For $L\ge0$ write $c_j=\lambda_j-\lambda_{j+1}$ for column multiplicities in
+\eqref{eq:UL}. A mark $h$ is successful exactly when
+$\sum_{j=h}^b c_j\ge b-h$ for $h\le b\le L$.
+Let $B_{L,h}$ count successful marks at $h$ lost upon passing from
+$L$ to $L+1$, with their partition weights. They require $c_{L+1}=0$
+and $\sum_{j=h}^L c_j=L-h$. Put $B_L=\sum_{h=1}^L B_{L,h}$ within
+this section. This notation is separate from the pattern bases.
+The new mark $L+1$ always works, so
+\begin{equation}\label{eq:lost}
+ U_L-qU_{L+1}=(1-q)U_L+q(B_L-P).
+\end{equation}
+We have $(1-q)U_L\le3P$ coefficientwise. To see this, cancel the
+images obtained by adding a height-one column. Of what remains,
+a partition with $c_1>0$ can only have mark one. These and the
+configurations with $c_1=0$ and $h=L$ cost at most $P$ together.
+For the rest $h<L$ and $c_1=0$, so $c_h+c_{h+1}\ge1$.
+Replace a column of height $h$ if possible, otherwise one of height
+$h+1$, by that many height-one columns. Their new multiplicity
+recovers the deleted height and leaves at most two possible marks.
+
+The next three estimates compare counts of pairs of partitions.
+The first partition carries a mark and the other allows us to
+change weights by a controlled amount.
+
+\input{late}
+\input{early}
+
+\begin{proof}[Proof of Theorem~\ref{thm:uniform}]
+First, uniformly over $L\ge1$ and for sufficiently large $D$,
+\[
+ [q^D]P B_L\le 2.8\,p_2(D).
+\]
+Indeed let $x=\exp(-\pi/\sqrt{3D})$. If $x^L\ge0.38$, use
+Lemma~\ref{lem:late} with $a=0.38$ for every mark. The resulting
+constant is at most $(0.62/0.38)^2+o(1)<2.8$.
+If $x^L<0.38$, combine that lemma at $a=0.57$ with
+Lemma~\ref{lem:early}. The constant is at most
+$1+0.43/0.57^2+o(1)<2.8$. The bound holds also at $L=0$.
+Consequently, using \eqref{eq:lost} and the bound on $(1-q)U_L$,
+\[
+ [q^D]P\big((3+2q)P+qU_{L+1}-U_L\big)
+ \ge [q^{D-1}]P(3P-B_L)\ge 0.2\,p_2(D-1)
+\]
+for large $D$. For $L=-1$ the left hand side is
+$[q^D](4+2q)P^2$ and the same lower bound holds.
+
+Depths $1\le i\le n/2$ are covered by \eqref{eq:growing} for large
+$n$ and by the depth-one formula. At depth one strictness for
+$k\ge n-1$ in this range follows from the new term $q^n A_n$ for
+$k\ge n$, and from \eqref{eq:cat} at $k=n-1$. Staircase partitions
+realize all weights from zero to their full size by deleting corners.
+Cap all greater depths at $n-1$. Apply Lemma~\ref{lem:largei}
+at the $x$ just chosen. Since $D\le(n/(5000\log g))^2$, we have
+$x^n\le g^{-8000}$. The error relative to $p_2(D)$ is at most
+\[
+ g^{125}x^{\lfloor n/2\rfloor-12}
+ \frac{P(x)^2}{x^D p_2(D)}=o(1).
+\]
+Indeed the quotient is $O(D^{3/4})$ by the estimates of
+$\sum a_s$ and $\sum a_s a_{D-s}$ in Lemma~\ref{lem:p2tilt}.
+Since $p_2(D-1)/p_2(D)\to1$ by Lemma~\ref{lem:companion}, the
+positive main term dominates. All thresholds for $D$ in this proof
+are absolute. This proves the theorem.
+\end{proof}
+
+\paragraph{The small offsets.}
+The preceding result isolates only finitely many pairs of offsets in
+the low-inversion range, although it gives no effective list.
+Indeed if $0\le D<D_0$ and $n$ is sufficiently large, then
+\eqref{eq:mainseries} applies when $L=n-i-2\ge D+2$, with $i\ge2$.
+For $L=-1,0,\ldots,D+1$ and $i=n-L-2$ the eventual difference equals
+\[
+ [q^D]P\big((3+2q)P+qU_{L+1}-U_L\big).
+\]
+To see equality, in Lemma~\ref{lem:largei} replace the direct-sum
+lower bound by the exact last summand. They agree to the required
+degree by Lemma~\ref{lem:stable} and the staircase bound. The error
+series in that lemma can be chosen independently of $x$, since it is
+the difference of the indicated formal series after the direct-sum
+substitution. Letting $x$ tend to zero shows that its coefficients below
+$n-1+\lfloor n/2\rfloor-12$ vanish.
+The supplementary calculations check many such pairs, including
+$0\le D\le 1300$ at all depths once $n\ge D+6$. We do not know
+that $D_0\le1301$.
+

@@ -1,0 +1,25 @@
+$ lake env lean --run scripts/Replay.lean
+Omitting compiler companion CLUV.basis._unsafe_rec
+Checked CLUV.Patterns (22 declarations)
+Omitting compiler companion CLUV.inv._unsafe_rec
+Checked CLUV.Inversions (30 declarations)
+Checked CLUV.Core (4 declarations)
+Checked CLUV.Lift (36 declarations)
+Checked CLUV.Interior (60 declarations)
+Checked CLUV.Outer (96 declarations)
+Checked CLUV.Prefix (44 declarations)
+Omitting compiler companion CLUV.rightDigit._unsafe_rec
+Checked CLUV.Tail (44 declarations)
+Checked CLUV.Fibers (24 declarations)
+Checked CLUV.B2 (23 declarations)
+Checked CLUV.Depth (32 declarations)
+Omitting compiler companion CLUV.rankBasis._unsafe_rec
+Checked CLUV.RankBasis (26 declarations)
+Omitting compiler companion CLUV.extendTail._unsafe_rec
+Checked CLUV.SmallDepth (29 declarations)
+Checked CLUV.Joint (25 declarations)
+Omitting compiler companion CLUV.deficit._unsafe_rec
+Checked CLUV.Ceiling (18 declarations)
+Checked CLUV (10 declarations)
+Kernel replay succeeded for 16 modules.
+Exit code 0

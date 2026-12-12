@@ -1,0 +1,19 @@
+pwsh -NoProfile -File scripts/check_profiles.ps1
+n=0  avoiders=1
+n=1  avoiders=1
+n=2  avoiders=2
+n=3  avoiders=6
+n=4  avoiders=23
+n=5  avoiders=103
+n=6  avoiders=513
+n=7  avoiders=2762
+n=8  avoiders=15793
+n=9  avoiders=94776
+n=10  avoiders=591950
+n=11  avoiders=3824112
+n=12  avoiders=25431452
+n=13  avoiders=173453058
+n=14  avoiders=1209639642
+n=15  avoiders=8604450011
+n=16  avoiders=62300851632
+121 adjacent depth comparisons, 6701 coefficients, 1136 equalities, no violations.

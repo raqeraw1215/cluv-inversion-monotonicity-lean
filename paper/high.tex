@@ -1,0 +1,178 @@
+\section{Inversion counts near the maximum}\label{sec:high}
+
+Write $d(\pi)=\binom{|\pi|}{2}-\inv(\pi)$ for the number of increasing
+pairs. At fixed inversion count, going from length $n$ to length $n+1$
+increases this number by $n$.
+
+\begin{theorem}\label{thm:high}
+Put $d=\binom n2-k\ge0$. For all sufficiently large $n$,
+\[
+ c_i(n+1,k)>c_i(n,k)
+\]
+in each of the following ranges.
+\begin{enumerate}
+\item For all $i\ge0$, one may take $d\le 3.12n$.
+More generally one may take $d\le Cn$ for any fixed $C\ge0$ with
+$\Gamma(C)=(1+C)^{1+C}/C^C<9.81$, where $\Gamma(0)=1$.
+\item For each fixed $0<\delta\le1$, one may take
+$i\le(1-\delta)n$ and $d\le c_\delta n^{7/6}$ for some $c_\delta>0$.
+\end{enumerate}
+In the first range, and in the second with $d\le Cn$ for any fixed
+$C$, the ratio is at least $\exp(\eta n)$ for some $\eta>0$
+depending only on the fixed parameters.
+\end{theorem}
+
+Number the values from zero and let $z_x$ count the smaller
+letters to the left of $x$. The digits $0\le z_x\le x$ determine the word
+by insertion of successive maxima, and sum to $d(\pi)$.
+For a $213$-avoider the complementary digits $e_x=x-z_x$ are weakly
+increasing. Indeed, if $x<y$ and $x$ precedes $y$, no letter smaller
+than $x$ lies between them, and if $y$ precedes $x$ the inequality
+$e_x\le e_y$ is automatic. Conversely, given a $213$ starting with $x$,
+take the last letter $y>x$ following its middle letter. Every letter
+after $y$ is smaller than $x$, so the middle letter gives $e_x>e_y$.
+Thus the codes for $213$-avoiders are exactly
+\[
+ z_0=0,\qquad 0\le z_{x+1}\le z_x+1.
+\]
+These are the heights just before the up steps of a Dyck path, with
+all down steps determined. Every sum from $0$ to $\binom m2$ is attained
+at length $m$. Take the longest initial run $0,1,\ldots,a$ whose sum
+fits, put the remainder (at most $a$) in the next slot if available,
+and complete by zeros.
+
+\begin{lemma}\label{lem:highwalk}
+There are absolute constants $c>0$ and $K\ge4$ with the following
+properties for $D\ge1$. The number of $213$-avoiders of length
+$m\ge7600D^2$ with at most $Dm$ increasing pairs is at most
+$4^m\exp(-cm/D^2)$. For $J=\lceil KD\rceil$ and $u\ge1$, the number
+of length $u$ with at most $Ju$ increasing pairs is at least
+\[
+ \frac{4}{(J+2)^3}\,4^u\exp(-cu/(2D^2)).
+\]
+\end{lemma}
+\begin{proof}
+Start a walk at zero with independent increments $X=1-G$,
+where $\Pr(G=g)=2^{-1-g}$ for $g\ge0$. A particular valid sequence
+of $m$ heights has probability $4^{-(m-1)}2^{z_{m-1}}\ge4^{-(m-1)}$.
+Set $H=\lceil4D\rceil$ and $B=76H^2\le1900D^2$.
+For a sum $S$ of $B$ increments we have
+$\mathbb E S=0$, $\mathbb E S^2=2B$ and
+$\mathbb E S^4=12B^2+26B\le38B^2$, by expansion using
+$\mathbb E t^G=(2-t)^{-1}$. By H\"older and Cauchy--Schwarz,
+\[
+ 2H=\sqrt{B/19}\le
+ \frac{(\mathbb E S^2)^{3/2}}{2(\mathbb E S^4)^{1/2}}
+ \le\tfrac12\mathbb E|S|=\mathbb E(-S)_+
+ \le H+\sqrt{2B\Pr(S<-H)}.
+\]
+Thus from any height at most $H$ the probability of a negative
+endpoint after $B$ steps is at least $1/152$.
+
+A valid sequence of sum at most $Dm$ has at most $m/4$ heights
+above $H$. Excluding the last $B$ indices leaves at least $m/2$
+possible starts at height at most $H$. Test the next $B$ increments
+at the earliest such start and resume the search at the endpoint.
+On the specified event at least $\lceil m/(2B)\rceil$ tests must
+succeed, since each uses up at most $B$ candidate starts. The next
+start is chosen from past observations alone. Conditional on reaching
+it and on the history there, the next $B$ increments are fresh.
+Iteration bounds the probability by $(1-1/152)^{m/(2B)}$.
+This proves the upper estimate with $c=1/577600$.
+
+For the lower estimate restrict Dyck paths to heights $0,\ldots,J$.
+Their count is the $(0,0)$ entry of the $2u$th power of the adjacency
+matrix of the path on these vertices. Put $\theta=\pi/(J+2)$.
+The eigenvector with entries $\sin((x+1)\theta)$ has eigenvalue
+$2\cos\theta$. Its contribution alone gives a lower bound of
+$\sin^2\theta\,(2\cos\theta)^{2u}/(J+1)$ since the power is even.
+Use $\sin\theta\ge2/(J+2)$ and $\log\cos\theta\ge-\theta^2$
+by integrating $\tan t\le2t$ on $[0,\pi/4]$. Taking
+$2\pi^2/K^2\le c/2$ proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:high}]
+We may cap $i$ at $n$. In each source word select a consecutive
+segment of fixed length $m$, either in the suffix after the first $i$ letters
+or in the first $i$ positions. We will choose it so that deleting it
+and standardizing leaves a word $w$ with
+$0\le d-d(w)\le4n$. Write $\mathcal W$ for the set of remainders
+and $M$ for an upper bound on the number of standardized segments.
+Then
+\[
+ c_i(n,k)\le|\mathcal W|\,M\exp(O(\sqrt n)).
+\]
+Indeed, record the location and, in increasing order of removed values,
+the counts of smaller retained letters before the segment and larger
+retained letters after it. Each of the two lists is monotone with
+sum at most $4n$, giving $\exp(O(\sqrt n))$ choices by the partition
+asymptotic \cite{DLMF}. Together they determine the number of smaller
+retained letters for every removed value and hence recover all ranks.
+
+Set $r=\lceil\sqrt{10n}\rceil+2$ and $u=m-r>0$. For each $w$ choose
+a word of length $u$ with $z\le n/2$ increasing pairs, avoiding $213$
+in the suffix case and $1324$ in the prefix case. Form its skew sum
+with a $213$-avoider of length $r$ having precisely
+$d+n-d(w)-z$ increasing pairs. This is possible since the desired
+number lies in $[0,5n]\subseteq[0,\binom r2]$. Call the result $v$.
+In a skew sum all letters of earlier blocks are larger, so increasing
+pairs are internal, as are occurrences of either forbidden pattern
+since each ends with its maximum. Also $213$-avoidance implies
+$1324$-avoidance. Take the skew sum of $w,v,1$ in the suffix case
+and $v,w,1$ in the prefix case. The restricted suffix of $w$ starts
+after $i$ or $i-m$ letters respectively, so the output is admissible
+and has $d+n$ increasing pairs. Fixed block lengths recover $w$ and
+the free word. Thus $c_i(n+1,k)$ is at least $|\mathcal W|$ times
+the number of free choices. The set $\mathcal W$ is nonempty by the
+height construction.
+
+\smallskip\noindent
+\emph{Suffix.}
+Put $s=n-i>0$, $D=1+4d/s$ and $J=\lceil KD\rceil$ as in
+Lemma~\ref{lem:highwalk}. We prove strict growth whenever
+$s/D^3\ge A\sqrt n$ for a sufficiently large absolute constant $A$.
+Take $m=\lfloor s/(4J)\rfloor$. Divide the suffix into disjoint
+segments of length $m$, dropping the shorter remainder. Their total
+length is at least $3s/4$. Counting increasing pairs incident to
+each segment counts each pair at most twice. Select the first segment
+with at most $8dm/(3s)\le Dm$ incident pairs, which exists by
+averaging. In particular $d-d(w)\le Dm\le n/4$.
+
+Now $m/D^2\ge A\sqrt n/(4(K+1))-1$, so $m>r$ and $m\ge7600D^2$
+for large $A,n$. Apply the upper estimate of Lemma~\ref{lem:highwalk}
+to the deleted segment and the lower estimate to the free word,
+for which $Ju\le n/4$. Since $J\le n$, we obtain
+\[
+ \log\frac{c_i(n+1,k)}{c_i(n,k)}
+ \ge \frac{cm}{2D^2}-O(\sqrt n).
+\]
+The implicit constant is absolute, so a sufficiently large $A$
+suffices. For $s\ge\delta n$ and $d\le c_\delta n^{7/6}$ we have
+$D\le(8c_\delta/\delta)n^{1/6}$ for large $n$. Thus
+$512A c_\delta^3\le\delta^4$ suffices. For $d\le Cn$ and
+$s\ge\delta n$ the lower bound grows at least linearly in $n$.
+
+\smallskip\noindent
+\emph{Prefix.}
+Assume $\Gamma(C)<9.81$ and $d\le Cn$. Choose $0<\alpha<1$ and
+$D>C/\alpha$ with $\Gamma(D)<9.81$. The suffix argument covers
+$i<\alpha n$. For $i\ge\alpha n$, choose a fixed $h$ such that
+the number of $1324$-avoiders of length $h$ is $\gamma^h$ with
+$\gamma>\Gamma(D)$, possible by \cite[Theorem~1.1]{Bevan}.
+Choose $\varepsilon>0$ with $D(\alpha-\varepsilon)>C$ and
+$\varepsilon h<1$. Divide the prefix into segments of length
+$m=\lfloor\varepsilon n\rfloor$, dropping the shorter remainder.
+Their total length exceeds $(\alpha-\varepsilon)n$, so some segment
+has at most $Dm$ \emph{internal} increasing pairs. Select the first.
+Here $d-d(w)\le Cn<4n$ since $\Gamma$ is increasing and
+$\Gamma(4)>9.81$.
+
+Allowing arbitrary nonnegative digits $z_x$ gives
+$M\le t^{-Dm}(1-t)^{-m}=\Gamma(D)^m$ at $t=D/(1+D)$.
+For the free word take a skew sum of $\lfloor u/h\rfloor$ arbitrary
+$1324$-avoiders of length $h$ followed by decreasing filler.
+This gives $\gamma^{m-O(\sqrt n)}$ choices with at most
+$mh/2<n/2$ increasing pairs, proving exponential growth of the ratio.
+Finally, $\Gamma(78/25)<9.81$ follows by raising both sides to
+the power $25$ and checking $103^{103}100^{25}<25^{25}78^{78}981^{25}$.
+\end{proof}

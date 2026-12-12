@@ -1,0 +1,82 @@
+\begin{lemma}\label{lem:companion}
+Let $p_2(D)=[q^D]P^2$ and $x=\exp(-\pi/\sqrt{3D})$.
+As $D\to\infty$, uniformly in integers $r\ge0$,
+\[
+ \frac{p_2(D-r)}{p_2(D)}=x^r+o(1).
+\]
+Moreover, put $I_D=\{S\in\{0,\ldots,D\}:|S-D/2|\le D^{7/8}\}$.
+For any fixed $C>0$, uniformly for $S\in I_D$ and
+$0\le r\le C\sqrt D\log D$ integral,
+\begin{equation}\label{eq:companion}
+ p(S-r)=(1+o(1))x^r p(S).
+\end{equation}
+For every fixed $M>0$ we have
+$\sum_{0\le S\le D,\,S\notin I_D}p(S)p(D-S)=o(D^{-M}p_2(D))$.
+\end{lemma}
+\begin{proof}
+Write $K=\pi\sqrt{2/3}$. The Hardy--Ramanujan formula \cite{DLMF}
+gives $p(u)\sim e^{K\sqrt u}/(4\sqrt3\,u)$.
+The function $f(s)=\sqrt s+\sqrt{D-s}$ has its maximum at $D/2$
+and $f''(s)\le-1/(2D^{3/2})$ on $(0,D)$. Hence
+\[
+ f(S)\le\sqrt{2D}-(S-D/2)^2/(4D^{3/2})
+\]
+including the endpoints by continuity. Off $I_D$ the sum is therefore
+$O(D\exp(K\sqrt{2D}-KD^{1/4}/4))$, whereas the single term at
+$S=\lfloor D/2\rfloor$ is bounded below by a constant times
+$D^{-2}\exp(K\sqrt{2D})$. This proves the tail estimate.
+
+On $I_D$ both $S$ and $S-r$ are asymptotic to $D/2$ in the stated
+shift range. The prefactors in the partition formula have ratio
+$1+o(1)$, and uniformly
+\[
+ K(\sqrt{S-r}-\sqrt S)
+ =-\frac{\pi r}{\sqrt{3D}}+
+ O\!\left(\frac{r|S-D/2|+r^2}{D^{3/2}}\right)
+ =r\log x+o(1).
+\]
+This proves \eqref{eq:companion}. Convolve with $p(D-S)$, using
+$p(S-r)\le p(S)$ off $I_D$, to obtain the ratio for $p_2$ up to
+$r=\lfloor\sqrt D\log D\rfloor$. Beyond this cutoff both sides
+before the error term are nonincreasing in $r$ and already $o(1)$.
+\end{proof}
+
+\begin{lemma}\label{lem:late}
+For each fixed $0<a<1$, as $D\to\infty$ uniformly in $L\ge1$,
+\[
+ [q^D]P\!\!\sum_{\substack{1\le h\le L\\ x^h\ge a}} B_{L,h}
+ \ \le\ \left((1-x^L)\frac{1-a}{a^2}+o(1)\right)p_2(D).
+\]
+\end{lemma}
+\begin{proof}
+First we claim the coefficientwise inequality
+\begin{equation}\label{eq:firstnegative}
+ \sum_{h=1}^L\sum_{j\ge2}q^{jh}B_{L,h}\ \le\ (1-q^{L+1})P.
+\end{equation}
+Let $c_v$ be the number of columns of height $v$. Scan downwards
+from $L$, recording $T_b=\sum_{v=b}^L(1-c_v)$. For a mark counted
+by $B_{L,h}$, the equality $\sum_{v=h}^L c_v=L-h$ gives $T_h=1$.
+The mark inequalities $\sum_{v=h}^{b-1}c_v\ge b-1-h$ give
+$T_b\ge0$ for $h<b\le L$. Add $j\ge2$ columns of height $h$.
+The first negative sum now occurs at $h$ and equals $1-j$.
+This determines both $h$ and $j$, so the map is injective.
+The image still has no column of height $L+1$, proving the claim.
+
+Multiply \eqref{eq:firstnegative} by $P$ and take degree $D$.
+By Lemma~\ref{lem:companion} the right side is
+$(1-x^{L+1}+o(1))p_2(D)=(1-x^L+o(1))p_2(D)$.
+On the left keep only $x^h\ge a$ and $2\le j\le J=\lceil\log D\rceil$.
+These marks have $h\le\sqrt{3D}\log(1/a)/\pi$. For each such $h$
+and each $S\in I_D$, \eqref{eq:companion} gives
+\[
+ \sum_{j=2}^J p(S-jh)
+ \ \ge\ (1-o(1))p(S)\sum_{j=2}^J a^j
+ =\left(\frac{a^2}{1-a}+o(1)\right)p(S).
+\]
+Multiply by $[q^{D-S}]B_{L,h}$ and sum over these $S,h$.
+The omitted terms of the unshifted convolution total $o(p_2(D))$,
+since each $B_{L,h}$ is bounded coefficientwise by $P$, there are
+$O_a(\sqrt D)$ eligible marks, and Lemma~\ref{lem:companion}
+bounds the tail for each mark by $o(p_2(D)/D)$.
+Dividing by the positive limiting factor gives the assertion.
+\end{proof}

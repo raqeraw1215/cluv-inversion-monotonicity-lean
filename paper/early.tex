@@ -1,0 +1,89 @@
+\begin{lemma}\label{lem:p2tilt}
+Put $y=\pi/\sqrt{3D}$ and $x=e^{-y}$.
+For two independent partitions, each sampled with probability
+$x^{|\lambda|}/P(x)$, conditioning on total weight $D$ increases
+the probability of any event in the first partition by at most
+an absolute constant factor.
+\end{lemma}
+\begin{proof}
+Set $u=D/2$, $a_s=p(s)x^s$ and $M=e^{yu}/u$. The Hardy--Ramanujan
+formula \cite{DLMF} gives, uniformly for integers $s\ge0$,
+\[
+ a_s\asymp \frac{e^{yu}}{s+1}
+   \exp\big(-y(\sqrt s-\sqrt u)^2\big)
+ \ll M\exp\big(-\tfrac12 y(\sqrt s-\sqrt u)^2\big).
+\]
+For $s<u/2$ the exponential absorbs the extra factor $u/(s+1)$.
+On $0\le s\le4u$ the last exponential is bounded by
+$\exp(-c(s-u)^2/D^{3/2})$ for an absolute $c>0$, and beyond $4u$
+by $\exp(-ys/8)$. Thus $\sum_s a_s=O(MD^{3/4})$, with
+$\sup_s a_s=O(M)$. Also $a_s\asymp M$ for $|s-u|\le D^{3/4}$.
+By independence the conditioning factor is at most
+\[
+ \frac{(\sup_s a_s)\sum_s a_s}{\sum_s a_s a_{D-s}}
+ \ll \frac{M^2 D^{3/4}}{M^2 D^{3/4}}=1.
+ \qedhere
+\]
+\end{proof}
+
+\begin{lemma}\label{lem:early}
+Let $B_{L,h}$ be the contribution of mark $h$ to $B_L$.
+Uniformly for $x^L\le0.38$, as $D\to\infty$ with
+$x=\exp(-\pi/\sqrt{3D})$, we have
+\[
+ \sum_{\substack{1\le h\le L\\x^h<0.57}}
+ [q^D]P B_{L,h}=(1+o(1))p_2(D).
+\]
+\end{lemma}
+\begin{proof}
+Write $t=L-h$, $a=x^L$ and $b=x^h$. For fixed $t\ge0$ the
+mark is in the sum for all large $D$, uniformly in $L$.
+We have
+\[
+ P B_{L,h}=P^2 q^{ht} A_{t+1}\prod_{j=h}^{L+1}(1-q^j).
+\]
+Indeed, of the column heights at most $L+1$, exactly $t$ lie in
+$[h,L]$ and none equals $L+1$. The mark inequalities bound the
+$j$th largest of these $t$ heights by $L+1-j$. Subtracting $h$
+therefore leaves precisely a partition in the staircase
+$(t,t-1,\ldots,1)$. Applying Lemma~\ref{lem:companion} termwise to
+the polynomial multiplying $P^2$, whose absolute coefficient sum
+is bounded in terms of $t$, gives
+\[
+ \frac{[q^D]P B_{L,h}}{p_2(D)}
+ =a^t(1-a)^{t+2}\operatorname{Cat}_{t+1}+o(1),
+ \qquad \operatorname{Cat}_r=A_r(1).
+\]
+Here $x^j=a+o(1)$ uniformly for $h\le j\le L+1$.
+
+To bound the tail, the ratio on the left is the conditional
+probability of the mark event in Lemma~\ref{lem:p2tilt}. Before
+conditioning, the column counts $c_j$ are independent geometric
+variables with $\Pr(c_j=r)=(1-x^j)x^{jr}$. The event requires
+$Z=\sum_{j=h}^L c_j=t$. For $t>0$, summing a decreasing function
+by comparison with its integral gives
+\[
+ \mathbb E Z\le \frac{b}{1-b}+
+ \frac{\log((1-a)/(1-b))}{y}
+ \le 2+\rho t,\qquad
+ \rho=\frac{\log(62/43)}{\log(57/38)}<1.
+\]
+Indeed, dividing the integral by $t=\log(b/a)/y$ gives the average
+of $v/(1-v)$ on $[a,b]$ with respect to $dv/v$. This increases
+with both endpoints, which are bounded by $0.38$ and $0.57$.
+
+For $0\le\theta\le 1/4$ the second derivative of
+$\log\mathbb E e^{\theta c_j}$ is
+$x^je^\theta/(1-x^je^\theta)^2=O(1)$ throughout the interval of
+heights. Thus
+$\Pr(Z=t)\le\exp(\theta(2-(1-\rho)t)+O((t+1)\theta^2))$.
+A fixed sufficiently small $\theta>0$ and the conditioning bound
+give a uniform $O(e^{-c t})$ for some $c>0$.
+
+Finally $F(z)=\sum_{r\ge0}\operatorname{Cat}_r z^r$ satisfies
+$F=1+zF^2$ by \eqref{eq:cat}, so $F(a(1-a))=1/(1-a)$ for
+$0\le a\le0.38$. The limiting summands sum to
+$(1-a)^2 F(a(1-a))^2=1$, with uniform convergence since
+$a(1-a)\le0.38\cdot0.62<1/4$. The exponential tail bound and the
+fixed-$t$ estimates now give the result.
+\end{proof}

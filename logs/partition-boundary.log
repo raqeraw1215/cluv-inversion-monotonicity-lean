@@ -1,0 +1,4 @@
+python scripts/check_partition_boundary.py
+Direct enumeration agrees with U_L for L = 0..9 and degrees 0..14.
+B_L and U_L - q U_(L+1) bounds, L = 0..200, degrees 0..1300, 261501 checks.
+Remaining ratios, 1 <= L <= 960, t < 16(L-16), 6949501 checks.

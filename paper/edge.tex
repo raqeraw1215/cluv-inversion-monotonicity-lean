@@ -1,0 +1,76 @@
+\section{The boundary at one position}\label{sec:edge}
+
+For a partition $\lambda$ put $\lambda_v=0$ beyond its last part.
+For $L\ge0$ define
+\begin{equation}\label{eq:UL}
+ U_L(q)=\sum_\lambda q^{|\lambda|}
+ \#\bigl\{1\le h\le L \mid
+ \lambda_h+h+1\ge\lambda_v+v\ \text{for all }h<v\le L+1\bigr\}.
+\end{equation}
+The empty partition is included. Thus $U_0=0$. Set $U_{-1}=-P$.
+
+\begin{lemma}\label{lem:edge}
+Let $1\le j\le N-2\le n$, $L=N-j-3$, $g=n+1$ and
+$0<x<1$ with $x^n\le g^{-1000}$. Then
+\[
+ \left\|\epsilon_N(1,j)
+ -q^{N-2}\big((1-q)P+qU_{L+1}-U_L\big)\right\|_x
+ \le g^{10}x^{2N-6}P(x).
+\]
+\end{lemma}
+\begin{proof}
+For $j\le r\le n+1$ put
+$Z_r=q^r(P+U_{r-j-1})-R_{r+1}(1,j)$. We claim the coefficientwise bounds
+\begin{equation}\label{eq:edgeZ}
+ 0\le Z_r\le (r-j)q^r(P-A_{r-1}).
+\end{equation}
+At $r=j$ all terms vanish. Otherwise fix the first rank $s$,
+where $j<s\le r$. Its standardized tail has length $r$ and avoids
+$213$, which already excludes $1324$ in the whole word. The value
+restriction says exactly that every tail rank at least $s$ precedes
+every tail rank in $[j,s)$. Indeed, a forbidden $213$ on the selected
+values would have to start at the first letter.
+
+Use the weakly increasing tail digits $e_a$ counting smaller letters
+to the right of rank $a$. For $s<r$ the ordering condition is equivalent to
+\[
+ e_s\ge e_a+s-a \qquad (j\le a<s).
+\]
+In fact $a-e_a$ counts smaller letters before $a$. Under the condition
+each smaller letter before $s$ has rank below $j$ and precedes $a$.
+Conversely, if $a$ precedes some rank at least $s$, it precedes $s$
+itself, since otherwise $s,a$ and that later rank would form a $213$.
+Then $s-e_s\ge a-e_a+1$, a contradiction.
+
+Subtract one from the digits of ranks at least $s$, doing nothing
+when $s=r$. The resulting $d_a$ are nonnegative and weakly increasing,
+since at a cut $s<r$ we have $e_s\ge e_{s-1}+1$. Reverse them into
+the partition $\lambda$ with $\lambda_v=d_{r-v}$ for $1\le v\le r$.
+The weight is $s+\sum_a e_a=r+|\lambda|$. For $s<r$ the inequalities
+above are precisely those in \eqref{eq:UL} at $h=r-s$, with $v=r-a$
+and upper limit $r-j$. Thus $q^rU_{r-j-1}$ allows all these marked
+partitions, and $q^rP$ allows all partitions for $s=r$.
+
+For fixed $s$ this map is injective. Moreover every allowed partition
+in the staircase counted by $A_{r-1}$ has a preimage. Padded to $r$
+rows, it gives $d_0=0$ and $d_a\le a-1$ for $1\le a<r$.
+Adding back the ones therefore preserves all digit bounds and weak
+increase, and the marking ensures the required ordering. There are
+$r-j$ choices of $s$, proving \eqref{eq:edgeZ}.
+
+The missing-partition estimate in the proof of Lemma~\ref{lem:err}
+gives $\|P-A_{r-1}\|_x\le g^4x^{r-1}P(x)$ for $2\le r\le n+1$.
+Hence $\|Z_r\|_x\le g^5x^{2r-1}P(x)$, also true for $r=j=1$.
+Write $S_j=1+q+\cdots+q^j$. The first-letter identity gives
+$H_M(1,j)=S_j A_{M-1}+R_M(1,j)$ at $M=N,N-1$.
+Since $S_j-qB(1,j)=1-q$, subtraction gives
+\[
+ \epsilon_N(1,j)-q^{N-2}\big((1-q)P+qU_{L+1}-U_L\big)
+ =S_j\eta_{N-1}+Z_{N-2}-Z_{N-1}.
+\]
+The bound for $\eta_{N-1}$ in Lemma~\ref{lem:err} also holds when
+$N-1=n+1$, since its proof uses the missing-partition bound only
+through $b=N-2\le n$ and at most $g^2$ interior choices.
+Using $S_j(x)\le g$, the norm is at most
+$(g^9x^{2N-6}+2g^5x^{2N-5})P(x)$, as required.
+\end{proof}

@@ -1,0 +1,98 @@
+$ lake env lean Audit.lean
+CLUV.wordEquiv (n : ℕ) : CLUV.PermWord n ≃ Equiv.Perm (Fin n)
+CLUV.wordEquiv_get {n : ℕ} (p : CLUV.PermWord n) (i : Fin n) : ↑(((CLUV.wordEquiv n) p) i) = (↑p).get (Fin.cast ⋯ i)
+CLUV.inv_eq_index_count (p : List ℕ) :
+  CLUV.inv p =
+    (List.map (fun i => (List.filter (fun j => decide (i < j ∧ p.get j < p.get i)) (List.finRange p.length)).length)
+        (List.finRange p.length)).sum
+def CLUV.Av1324 : List ℕ → Prop :=
+fun p => ∀ (a b x y : ℕ), [a, b, x, y].Sublist p → a < x → x < b → b < y → False
+def CLUV.Av213 : List ℕ → Prop :=
+fun t => ∀ (x y z : ℕ), [x, y, z].Sublist t → y < x → x < z → False
+def CLUV.GoodAt : ℕ → List ℕ → Prop :=
+fun i p => CLUV.Av1324 p ∧ CLUV.Av213 (List.drop i p)
+def CLUV.fiberAt : ℕ → ℕ → ℕ → Finset (List ℕ) :=
+fun i n k => {p ∈ (List.range n).permutations.toFinset | CLUV.GoodAt i p ∧ CLUV.inv p = k}
+def CLUV.countAt : ℕ → ℕ → ℕ → ℕ :=
+fun i n k => (CLUV.fiberAt i n k).card
+def CLUV.rankBasis : ℕ → List ℕ → Prop :=
+fun x =>
+  Nat.brecOn (motive := fun x => List ℕ → Prop) x fun x f =>
+    (match (motive := (x : ℕ) → Nat.below (motive := fun x => List ℕ → Prop) x → List ℕ → Prop) x with
+      | 0 => fun x w => w = [1, 0, 2]
+      | i.succ => fun x w => ∃ t r, x.1 t ∧ r ≤ t.length ∧ w = r :: List.map (CLUV.bumpRank r) t)
+      f
+def CLUV.basisCountAt : ℕ → ℕ → ℕ → ℕ :=
+fun i n k =>
+  {p ∈ (List.range n).permutations.toFinset | CLUV.Av1324 p ∧ CLUV.Avoid (CLUV.basis i) p ∧ CLUV.inv p = k}.card
+CLUV.goodAt_iff_selected (i : ℕ) (p : List ℕ) :
+  CLUV.GoodAt i p ↔
+    CLUV.Av1324 p ∧ ∀ (u : List ℕ) (x y z : ℕ), u.length = i → (u ++ [x, y, z]).Sublist p → y < x → x < z → False
+CLUV.goodAt_iff_basis {p : List ℕ} (hp : p.Nodup) (i : ℕ) :
+  CLUV.GoodAt i p ↔ CLUV.Av1324 p ∧ CLUV.Avoid (CLUV.basis i) p
+CLUV.rankBasis_perm {w : List ℕ} {i : ℕ} (hw : CLUV.rankBasis i w) : w.Perm (List.range (i + 3))
+CLUV.rankBasis_standardize_iff {w : List ℕ} (hw : w.Nodup) (i : ℕ) :
+  CLUV.rankBasis i (CLUV.standardize w) ↔ CLUV.basis i w
+CLUV.goodAt_iff_rankBasis {p : List ℕ} (hp : p.Nodup) (i : ℕ) :
+  CLUV.GoodAt i p ↔ CLUV.Av1324 p ∧ CLUV.Avoid (fun w => CLUV.rankBasis i (CLUV.standardize w)) p
+CLUV.basisCountAt_eq (i n k : ℕ) : CLUV.basisCountAt i n k = CLUV.countAt i n k
+CLUV.extendTail_spec {i n : ℕ} {p : List ℕ} (hp : p.Perm (List.range n)) (ha : CLUV.Av213 (List.drop i p)) :
+  (CLUV.extendTail i p).Perm (List.range (n + 1)) ∧
+    CLUV.Av213 (List.drop i (CLUV.extendTail i p)) ∧ CLUV.inv (CLUV.extendTail i p) = CLUV.inv p
+CLUV.extendTail_inj {n : ℕ} {p q : List ℕ} (i : ℕ) (hp : p.Perm (List.range n)) (hq : q.Perm (List.range n))
+  (he : CLUV.extendTail i p = CLUV.extendTail i q) : p = q
+CLUV.extendTail_counterexample : CLUV.GoodAt 2 [0, 2, 1] ∧ ¬CLUV.GoodAt 2 (CLUV.extendTail 2 [0, 2, 1])
+CLUV.monotonicity_le_one {i : ℕ} (hi : i ≤ 1) (n k : ℕ) : CLUV.countAt i n k ≤ CLUV.countAt i (n + 1) k
+CLUV.countAt_two (n k : ℕ) : CLUV.countAt 2 n k = CLUV.c n k
+CLUV.monotonicity (n k : ℕ) : CLUV.c n k ≤ CLUV.c (n + 1) k
+CLUV.monotonicity_le_two {i : ℕ} (hi : i ≤ 2) (n k : ℕ) : CLUV.countAt i n k ≤ CLUV.countAt i (n + 1) k
+CLUV.basisMonotonicity_le_two {i : ℕ} (hi : i ≤ 2) (n k : ℕ) : CLUV.basisCountAt i n k ≤ CLUV.basisCountAt i (n + 1) k
+def CLUV.GeneralMonotonicity : Prop :=
+∀ (i n k : ℕ), CLUV.countAt i n k ≤ CLUV.countAt i (n + 1) k
+def CLUV.UnrestrictedMonotonicity : Prop :=
+∀ (n k : ℕ), CLUV.count1324 n k ≤ CLUV.count1324 (n + 1) k
+CLUV.general_iff_basis :
+  CLUV.GeneralMonotonicity ↔ ∀ (i n k : ℕ), CLUV.basisCountAt i n k ≤ CLUV.basisCountAt i (n + 1) k
+CLUV.unrestricted_iff_diagonal :
+  CLUV.UnrestrictedMonotonicity ↔ ∀ (n k : ℕ), CLUV.countAt (n - 1) n k ≤ CLUV.countAt (n - 1) (n + 1) k
+CLUV.general_implies_unrestricted (h : CLUV.GeneralMonotonicity) : CLUV.UnrestrictedMonotonicity
+'CLUV.wordEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CLUV.inv_eq_index_count' depends on axioms: [propext, Quot.sound]
+'CLUV.goodAt_iff_selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CLUV.goodAt_iff_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CLUV.rankBasis_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CLUV.rankBasis_standardize_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CLUV.goodAt_iff_rankBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CLUV.basisCountAt_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CLUV.extendTail_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CLUV.extendTail_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CLUV.extendTail_counterexample' depends on axioms: [propext]
+'CLUV.monotonicity_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CLUV.countAt_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CLUV.monotonicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CLUV.monotonicity_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CLUV.basisMonotonicity_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CLUV.general_iff_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CLUV.unrestricted_iff_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CLUV.general_implies_unrestricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+CLUV.head_goodAt_iff (i a : ℕ) (p : List ℕ) : CLUV.GoodAt (i + 1) (a :: List.map (CLUV.bumpRank a) p) ↔ CLUV.Joint i a p
+CLUV.head_joint_iff {a j : ℕ} (ha : a ≤ j) (i : ℕ) (p : List ℕ) :
+  CLUV.Joint (i + 1) j (a :: List.map (CLUV.bumpRank a) p) ↔ CLUV.Joint i a p
+CLUV.first_rank_sum (i n k : ℕ) :
+  CLUV.countAt (i + 1) (n + 1) k = ∑ a ∈ Finset.range (min n k + 1), (CLUV.jointFiber i a n (k - a)).card
+'CLUV.head_goodAt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CLUV.head_joint_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CLUV.first_rank_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+CLUV.remaining_iff :
+  CLUV.GeneralMonotonicity ↔ ∀ (i n k : ℕ), 3 ≤ i → i < n → CLUV.countAt i n k ≤ CLUV.countAt i (n + 1) k
+'CLUV.remaining_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CLUV.monotonicity_top (i n k : ℕ) (h : n.choose 2 ≤ k + 1) : CLUV.countAt i n k ≤ CLUV.countAt i (n + 1) k
+CLUV.remainingInterior_iff :
+  CLUV.GeneralMonotonicity ↔
+    ∀ (i n k : ℕ), 3 ≤ i → i < n → k + 2 ≤ n.choose 2 → CLUV.countAt i n k ≤ CLUV.countAt i (n + 1) k
+'CLUV.inv_add_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CLUV.deficit_sublist' depends on axioms: [propext, Quot.sound]
+'CLUV.av213_of_deficit' depends on axioms: [propext, Quot.sound]
+'CLUV.monotonicity_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CLUV.remainingInterior_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit code 0

@@ -1,0 +1,73 @@
+Project build directory present at start = False
+Source scan passed.
+$ lean --version
+Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Exit code 0
+$ lake --version
+Lake version 5.0.0-src+797c613 (Lean version 4.24.0)
+Exit code 0
+$ lake build
+✔ [684/700] Built CLUV.Patterns (4.3s)
+✔ [685/700] Built CLUV.Inversions (4.3s)
+✔ [686/700] Built CLUV.Core (4.3s)
+✔ [687/700] Built CLUV.Fibers (5.3s)
+✔ [688/700] Built CLUV.Prefix (5.3s)
+✔ [689/700] Built CLUV.Lift (5.3s)
+✔ [690/700] Built CLUV.Tail (5.4s)
+✔ [691/700] Built CLUV.Depth (5.7s)
+✔ [692/700] Built CLUV.Interior (5.7s)
+✔ [693/700] Built CLUV.Outer (5.8s)
+✔ [694/700] Built CLUV.RankBasis (4.7s)
+✔ [695/700] Built CLUV.B2 (4.6s)
+✔ [696/700] Built CLUV.SmallDepth (4.3s)
+✔ [697/700] Built CLUV.Joint (4.4s)
+✔ [698/700] Built CLUV.Ceiling (4.3s)
+✔ [699/700] Built CLUV (4.3s)
+Build completed successfully (700 jobs).
+Exit code 0
+$ git -C .lake/packages/mathlib rev-parse HEAD
+f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+Exit code 0
+$ git -C .lake/packages/mathlib status --porcelain -uno
+Exit code 0
+$ git -C .lake/packages/plausible rev-parse HEAD
+dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805
+Exit code 0
+$ git -C .lake/packages/plausible status --porcelain -uno
+Exit code 0
+$ git -C .lake/packages/LeanSearchClient rev-parse HEAD
+99657ad92e23804e279f77ea6dbdeebaa1317b98
+Exit code 0
+$ git -C .lake/packages/LeanSearchClient status --porcelain -uno
+Exit code 0
+$ git -C .lake/packages/importGraph rev-parse HEAD
+d768126816be17600904726ca7976b185786e6b9
+Exit code 0
+$ git -C .lake/packages/importGraph status --porcelain -uno
+Exit code 0
+$ git -C .lake/packages/proofwidgets rev-parse HEAD
+556caed0eadb7901e068131d1be208dd907d07a2
+Exit code 0
+$ git -C .lake/packages/proofwidgets status --porcelain -uno
+Exit code 0
+$ git -C .lake/packages/aesop rev-parse HEAD
+725ac8cd67acd70a7beaf47c3725e23484c1ef50
+Exit code 0
+$ git -C .lake/packages/aesop status --porcelain -uno
+Exit code 0
+$ git -C .lake/packages/Qq rev-parse HEAD
+dea6a3361fa36d5a13f87333dc506ada582e025c
+Exit code 0
+$ git -C .lake/packages/Qq status --porcelain -uno
+Exit code 0
+$ git -C .lake/packages/batteries rev-parse HEAD
+8da40b72fece29b7d3fe3d768bac4c8910ce9bee
+Exit code 0
+$ git -C .lake/packages/batteries status --porcelain -uno
+Exit code 0
+$ git -C .lake/packages/Cli rev-parse HEAD
+91c18fa62838ad0ab7384c03c9684d99d306e1da
+Exit code 0
+$ git -C .lake/packages/Cli status --porcelain -uno
+Exit code 0
+All dependency revisions checked.

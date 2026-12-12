@@ -1,0 +1,399 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{173753}
+\definecolor{link}{HTML}{145978}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,
+ pdftitle={Inversion monotonicity at growing extension depth},
+ pdfauthor={AI-assisted research manuscript}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Inversion monotonicity at growing depth}}
+\fancyhead[R]{\small\color{ink}11 December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\inv}{inv}
+\DeclareMathOperator{\Av}{Av}
+\DeclareMathOperator{\std}{std}
+\newcommand{\N}{\mathbb Z_{\ge 0}}
+\newcommand{\wt}[1]{\lvert #1\rvert}
+\newcommand{\cl}{\mathcal C}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\Large\bfseries\color{ink}Inversion monotonicity at growing extension depth\\[3pt]for \(1324\)-avoiding permutations\par}
+\vspace{7pt}
+{\large Partial results on Conjecture 4.4 of Claesson, Linusson, Ulfarsson and Verkama\par}
+\vspace{7pt}
+{\small Research manuscript \quad$\cdot$\quad 11 December 2026\par}
+\end{center}
+
+\begin{abstract}
+We compare consecutive lengths at a fixed inversion number under
+$1324$-avoidance and $213$-avoidance after the first $i$ positions.
+Two simultaneous restrictions give an explicit series for the first
+difference through degree $2n-5-i$. A weighted estimate lets the depth
+grow. If the suffix has length at least $\delta n$, the inequality holds
+for all sufficiently large $n$ up to $c_\delta n^2/\log^2 n$
+inversions and also within $c'_\delta n^{7/6}$ of the maximum.
+At all positive depths a common low-inversion interval starts
+a bounded distance above $n-1$ and extends to order
+$n^2/\log^2 n$. At every depth we obtain strict growth within $3.12n$ of the maximum for
+large $n$. The intermediate range remains open. Lean verifies the
+first-rank identity, the basis correspondence and the complete results
+at depths zero, one and two.
+\end{abstract}
+
+\section{The question and the ranges proved}
+
+For $i,n,k\in\N$, let $c_i(n,k)$ count permutations of length $n$
+avoiding $1324$ whose suffix after deletion of the first $i$ positions
+avoids $213$, with exactly $k$ inversions. A suffix cut past the end is
+empty. All patterns are classical. Write
+$C_{n,i}=\sum_k c_i(n,k)q^k$ and $\Delta_{n,i}=C_{n+1,i}-C_{n,i}$.
+Conjecture 4.4 of \cite{cluv} asks whether every coefficient of every
+$\Delta_{n,i}$ is nonnegative. Problem 8.2 singles out $i=2$.
+Our starting point is the separate six-case injection at that depth,
+included in the accompanying formal development. At $i\ge n-1$
+both suffixes have length at most two. The conjecture therefore includes
+inversion monotonicity for the whole class $\Av(1324)$ \cite{cjs}.
+
+Write $P_{\le r}=\prod_{j=1}^r(1-q^j)^{-1}$, $P=P_{\le\infty}$
+and $p(d)=[q^d]P$, with coefficients at negative indices set to zero.
+Congruences modulo $q^b$ specify equality in degrees strictly below
+$b$ and are vacuous for $b\le0$.
+
+\begin{theorem}\label{thm:low}
+For all $i$ and $n\ge1$ the difference vanishes through degree $n-2$.
+For $i\ge2$ we have
+\begin{equation}\label{eq:mainseries}
+ \Delta_{n,i}\equiv q^{n-1}P
+ \big((2+q)P_{\le i-1}+2qP_{\le i}\big)\pmod{q^{2n-4-i}}.
+\end{equation}
+For all sufficiently large $n$, simultaneously for $2\le i<n-10$,
+the inequality holds whenever
+\begin{equation}\label{eq:growing}
+ 0\le k\le \left(\frac{n-i-10}{2000\log(n+1)}\right)^2 .
+\end{equation}
+In both ranges it is strict for $k\ge n-1$.
+\end{theorem}
+
+The constant in \eqref{eq:growing} is conservative. For instance, at
+$i=\lfloor n/2\rfloor$ this eventually covers every fixed linear
+range. Theorem~\ref{thm:uniform} gives a common interval even for short tails. The high-inversion result is Theorem~\ref{thm:high}.
+The two conclusions leave a gap even for $i=3$. The step at $n=0$
+is equality. For depths zero and one, the elementary formulas below
+give all degrees.
+
+For the unrestricted class, Linusson and Verkama \cite{lv} proved the
+range $k\le2n-7$. Meng \cite{meng} gives a larger range including
+$k\le2n+6$. Allikvere \cite{allikvere} states the unrestricted bound
+$k\le \lfloor n^2/(20\log^2(n+1))\rfloor$. These results concern a
+single class. An injection for that class may spoil the suffix.
+For example, in the minimum-deletion branch of \cite{lv}, the word
+$2,3,\ldots,n,1$ can become $2,3,\ldots,n,1,n+1$, whose last three
+letters realize $213$. The same input belongs at every depth.
+A finite computation of the full family is recorded in \cite{case}.
+
+\section{Two thresholds and the first letter}
+
+We now use positions and values $0,\ldots,n-1$. A $1324$ has entries
+$a,b,x,y$ in that order with $a<x<b<y$. A $213$ has entries
+$b,x,y$ with $x<b<y$. The iterated left extension $B_i$ of
+$B_0=\{213\}$ consists of the standardized patterns obtained by
+prepending $i$ arbitrary distinct entries. A $213$ starting at
+position at least $i$ can be preceded by $i$ selected entries, and
+any occurrence of $B_i$ ends in such a $213$. This proves the
+identification with $\Av(\{1324\}\cup B_i)$, including short words.
+
+Let $H_N(u,v)$ count by inversions the $1324$-avoiders satisfying both
+the suffix restriction at $u$ and $213$-avoidance on values at least
+$v$. Infinite thresholds are allowed. Inversion of permutations
+preserves the two patterns and the weight, and interchanges $u,v$.
+Thus $C_{N,u}=H_N(u,\infty)$ and either zero threshold gives the
+inversion polynomial $A_N$ of $213$-avoiders.
+
+Let $R_N(u,v)$ denote the contribution with first rank greater than
+$v$. For $u\ge1$, a first rank $a\le v$ leaves after standardization
+a word counted by $H_{N-1}(u-1,a)$. Indeed the letters above $a$
+must avoid $213$ to exclude a $1324$ starting at $a$. This also
+implies the old value restriction, since at $a=v$ the inserted letter
+is the smallest in that subword and cannot start a $213$. This proves
+the converse too. The insertion adds exactly $a$ inversions. Hence
+\[
+ H_N(u,v)=\sum_{a=0}^{\min(v,N-1)}q^a H_{N-1}(u-1,a)+R_N(u,v).
+\]
+In particular $C_{n,0}=A_n$ and $C_{n,1}=(1+\cdots+q^{n-1})A_{n-1}$
+for $n\ge1$. Put $D_N=H_N-H_{N-1}$. For $i,n\ge1$,
+\begin{equation}\label{eq:first}
+ \Delta_{n,i}=\sum_{a=0}^{n-1}q^aD_n(i-1,a)+q^n H_n(i-1,\infty).
+\end{equation}
+
+When $1\le u,v\le N-1$ let $E_N(u,v)$ be the part of $R_N(u,v)$
+whose minimum has position greater than $u$. Deleting the minimum at
+position $b\le u$ is the inverse-permutation version of deleting a
+first rank. Its removal reduces the first rank by one, so
+\begin{equation}\label{eq:R}
+ R_N(u,v)=\sum_{b=1}^{u}q^b R_{N-1}(b,v-1)+E_N(u,v).
+\end{equation}
+A zero position is impossible here. Also $R_N(u,0)=A_N-A_{N-1}$.
+
+\begin{lemma}\label{lem:four}
+From any word in $E_N(u,v)$ one can delete three or four specified
+entries removing at least $2N-4$ inversions, leaving after standardization
+a word counted by $H_{N-r}(u-1,v-1)$ for the corresponding $r$.
+\end{lemma}
+\begin{proof}
+Delete the first rank $a$, the minimum at position $b$, the letter
+of value $v$ and the letter at position $u$. Only the last two can
+coincide. The first two meet $a+b-1$ inversions. Each of the $N-1-a$
+letters above $a$ must precede $v$, since otherwise $a,v$ and that
+letter form a forbidden $213$. Dually each of the $N-1-b$ letters
+following the minimum is smaller than the letter at $u$.
+These extra sets of inversions overlap in at most the pair from
+position $u$ to value $v$. None uses the first letter or the minimum.
+Adding gives the bound. The two smaller restricted subwords are
+contained, up to standardization, in the original ones. Recording
+the deleted coordinates suffices for reconstruction.
+\end{proof}
+
+
+\section{Leading coefficients}
+
+In a $213$-avoider the numbers $e_x$ of letters smaller than $x$
+to its right increase weakly with $x$. To check this for $x<y$,
+if $y$ precedes $x$ the inclusion is immediate, while if $x$ precedes
+$y$ any smaller letter than $x$ between them would give $213$.
+Conversely in a $213$ starting at $x$, take the last $y>x$ following
+its middle letter. Then $e_x>e_y$. Inserting successive maxima with
+$e_x$ letters to their right decodes each sequence $0\le e_x\le x$.
+Consequently $A_m$ counts partitions in the staircase
+$(m-1,\ldots,0)$ by reversing these digits, and $A_m\equiv P$
+modulo $q^m$, since a violation in row $j$ costs at least
+$j(m+1-j)\ge m$.
+
+Prepending zero to a code embeds length $b$ into length $b+1$.
+A missed code has a greatest index $a>0$ with $e_a=a$.
+The $a$ preceding digits are free, and subtracting $a$ from the
+$b-a$ following digits gives an independent code. Thus
+\begin{equation}\label{eq:cat}
+ A_{b+1}-A_b=q^b\sum_{a=1}^b
+ q^{(a-1)(b-a)}A_a A_{b-a}.
+\end{equation}
+At $b\ge2$ the endpoints contribute $A_{b-1}+A_b$ inside the sum,
+and interior exponents are at least $b-2$. Hence
+$A_N-A_{N-1}\equiv 2q^{N-1}P\bmod q^{2N-4}$.
+
+\begin{lemma}\label{lem:stable}
+For $0\le k\le m-2$, $[q^k]H_m(u,v)$ is independent of $m$ in
+this range. With $v=\infty$ its value is $[q^k]P_{\le u}P$.
+\end{lemma}
+\begin{proof}
+Join inversion pairs in a graph on positions. Every point between
+the ends of an edge is adjacent to an endpoint. Hence each connected
+component is an interval, and the values in successive components
+increase from one component to the next. This is the decomposition
+as a direct sum. With at most $m-2$ edges the graph is disconnected.
+In a disconnected avoider every interior component is a singleton,
+since an inversion there could be bracketed by an earlier and a later
+point. The first component avoids $132$ and the last avoids $213$.
+Conversely these restrictions exclude $1324$ by considering the
+component of its middle inversion.
+
+Remove the singleton components and denote the two possible remaining
+end components by $L,R$, using the empty word for an absent one.
+Each nontrivial component of size $b$ uses at least $b-1$ edges.
+Thus $|L|+|R|\le k+2$, or at most $k+1$ if one is empty.
+For each permitted pair of total weight $k$, filling the middle
+with singletons is possible and unique. Any $213$ has its inversion
+in $L$, and every inversion in $L$ extends to a $213$. Thus every
+such inversion must start before $u$ and have smaller value below $v$.
+These tests are independent of the filling length.
+
+For a $132$-avoider the position digits counting smaller letters to
+the right form a decreasing partition, allowing ties. Descents give
+a strict drop and adjacent ascents give equal digits unless an intermediate
+value follows. Any $132$ gives an adjacent crossing of its last value
+between its first two selected positions. This proves the converse,
+and successive rank selection decodes the digits. A partition padded
+to fit a staircase therefore specifies a unique $L$ upon stripping
+trailing singletons, since in a decomposable $132$-avoider all
+inversions belong to the first component. More padding appends only
+singletons. With $v=\infty$ at most $u$ parts may be nonzero.
+Reverse complement gives unrestricted partitions for $R$.
+\end{proof}
+
+Let $G(h,w)$ count partitions with at most $h$ parts of size at most
+$w$, zero for negative dimensions. Set $B(u,v)=1$ if $uv=0$ and
+$B(u,v)=G(u-1,v)+G(u,v-1)$ otherwise. Removing a largest part, and
+in the second term shifting the summation index, gives
+\begin{equation}\label{eq:S}
+ \sum_{a=0}^v q^a B(u-1,a)=G(u-1,v)+q G(u,v-1)
+ \qquad (u\ge1).
+\end{equation}
+The identity at $u=1$ is the geometric sum. Define
+$\epsilon_N(u,v)=D_N(u,v)-2q^{N-1}P B(u,v)$.
+
+\begin{lemma}\label{lem:order}
+For positive finite $u,v$ the error $\epsilon_N(u,v)$ vanishes below
+degree $2N-6-\max(u,v)$. On either axis it vanishes below $2N-4$.
+\end{lemma}
+\begin{proof}
+The axes follow from \eqref{eq:cat}. For positive parameters define
+$\rho_N(u,v)=\epsilon_N(u,v)-\sum_{a=0}^v q^a\epsilon_{N-1}(u-1,a)$
+for $N\ge2$, also allowing $v=0$. We first claim vanishing below
+$2N-6-v$ for $\rho$. At $v=0$ use the axes. At $v\ge N-1$ use
+Lemma~\ref{lem:stable}, which gives order at least $N-3$.
+Otherwise the first-letter recurrence and \eqref{eq:S} give
+\[
+ \rho_N(u,v)=R_N(u,v)-R_{N-1}(u,v)
+                   -2q^{N-2}(q-1)P G(u-1,v).
+\]
+We may cap $u$ at $N-2$ here. Both $R$ terms are unchanged and
+the change to the Gaussian starts in degree $N-2$ before the shift.
+By \eqref{eq:R} and transposition of the rectangle, this expression
+equals
+\[
+ \sum_{b=1}^u q^b\rho_{N-1}(b,v-1)+E_N(u,v)-E_{N-1}(u,v).
+\]
+Lemma~\ref{lem:four} and induction on $N$ prove the claim, since
+$b+2(N-1)-6-(v-1)\ge2N-6-v$.
+
+Now induct on $N$ for $\epsilon$ using the defining sum of $\rho$.
+The zero parameter children have sufficient order by the axes.
+For the others use
+$a-\max(u-1,a)\ge2-\max(u,v)$ when $u\ge2$ and $a\ge1$.
+This gives the asserted order. Small lengths with nonpositive cutoffs
+impose no condition.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:mainseries}]
+In \eqref{eq:first} the rank-zero error starts at $2n-4$, and for
+$a\ge1$ the error starts at or above
+$2n-6+a-\max(i-1,a)\ge 2n-4-i$.
+The leading series can be summed to infinity, with error of order
+at least $2n-1$. Its sum by \eqref{eq:S} is
+$2q^{n-1}P(P_{\le i-1}+qP_{\le i})$.
+The last summand in \eqref{eq:first} agrees with
+$q^nP_{\le i-1}P$ below degree $2n-1$ by Lemma~\ref{lem:stable}.
+This proves the formula. The zero differences in Theorem~\ref{thm:low}
+follow directly from that lemma.
+\end{proof}
+
+For instance at $i=3$ and $n\ge11$ the coefficients in degrees
+$n-1,n,n+1,n+2$ are $2,7,16,33$ respectively.
+At $n=8$, depth three, the formula covers degrees through $8$.
+A complementary calculation in the accompanying notes tracks the first
+rank equal to one and retains the first correction for all depths
+through degree $2n-7$.
+
+\input{weighted}
+\input{uniform}
+\input{high}
+
+\section{Formal verification, computation and scope}
+
+All Lean names below are in namespace \texttt{CLUV}. The type
+\texttt{PermWord n} is a list permuting $0,\ldots,n-1$, with
+\texttt{wordEquiv} giving the equivalence to permutations of
+\texttt{Fin n}. The independent definitions \texttt{GoodAt},
+\texttt{fiberAt} and \texttt{countAt} implement the two restrictions
+and the fibers. The zero-based suffix starts at $i$.
+The following declarations specify the extent of verification.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Declaration & Result checked by Lean\\
+\midrule
+\texttt{goodAt\_iff\_rankBasis} & Equivalence with iterated rank insertion\\
+\texttt{head\_joint\_iff} & First deletion with rank at most the threshold\\
+\texttt{first\_rank\_sum} & Exact counts by first rank for every $i,n,k$\\
+\texttt{monotonicity\_le\_two} & All lengths and degrees for $i\le2$\\
+\texttt{general\_implies\_unrestricted} & Implication from the full conjecture\\
+\texttt{monotonicity\_top} & All depths when $\binom n2\le k+1$\\
+\texttt{remainingInterior\_iff} & Remaining range $3\le i<n$, $k+2\le\binom n2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular the first-rank identity uses the upper limit $\min(n,k)$
+at source length $n+1$, so natural subtraction does not create terms
+at negative degrees. The all-depth top result follows because a
+$213$ requires at least two increasing pairs. The estimates and sign conclusions of
+Theorems~\ref{thm:low}, \ref{thm:uniform} and~\ref{thm:high} are mathematical arguments
+in this manuscript and remain unformalized.
+
+A clean project build used Lean 4.24.0 and the pinned Mathlib revision
+\href{https://github.com/leanprover-community/mathlib4/commit/f897ebcf72cd16f89ab4577d0c826cd14afaafc7}{\texttt{f897ebcf72cd}}.
+The audit of 28 declarations found only \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}. A separate replay
+of the logical declarations of all 16 modules passed against the
+external imports. Generated recursive compiler companions were omitted.
+
+Independent Python generation through length 11 reached $3{,}824{,}112$
+avoiders at length 11. Direct enumeration of all permutations through
+length 8 agreed with the generator, inversion counts and both thresholds.
+The tests covered 301 coefficients of \eqref{eq:mainseries}, 5,127 of
+the two-threshold leading estimate and 14,564 of the joint deletion
+identity in the accompanying note. A second enumeration propagated admissible first ranks and the
+thresholds after each insertion, counting the final rank interval by
+its two endpoints. At length 16 it counted $62{,}300{,}851{,}632$
+unrestricted avoiders. All $6{,}701$ coefficient comparisons
+for $0\le n\le15$, $0\le i\le\max(0,n-1)$ and
+$0\le k\le\binom n2$ passed. The two methods agreed on all 1,762
+stored counts through length 11. None of these finite checks is needed
+for the three main theorems.
+
+\paragraph{What remains.}
+For $i=3$ and $k=\lfloor n^2/4\rfloor$, for instance, neither
+asymptotic range here suffices. In \eqref{eq:res} a difference of
+two residual counts enters with opposite signs. Our bound pays for
+both through the loss of at least $2N-4$ inversions. At quadratic
+inversion counts the factor used to absorb the recorded coordinates
+no longer gives a sufficiently small error. The segment replacement
+at the other end also needs a restriction on increasing pairs.
+We have no comparison covering all intervening degrees.
+
+\paragraph{Provenance.}
+The requester supplied the original depth-two problem and asked for
+an extension. OpenAI Codex agents developed these arguments, wrote the
+formalization and ran the checks. The accompanying search report gives
+the public claims examined and the limits of the search. This is a
+research draft without independent human peer review.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}
+\bibitem{allikvere} J. Allikvere,
+\href{https://doi.org/10.5281/zenodo.22921888}{Preprint on inversion monotonicity for $1324$-avoiders}.
+Zenodo, version 3.0, 23 September 2026.
+\bibitem{Bevan} D. Bevan,
+\href{https://arxiv.org/pdf/1406.2890v2}{\emph{Permutations avoiding 1324 and patterns in \L{}ukasiewicz paths}}.
+Theorem 1.1.
+\bibitem{cjs} A. Claesson, V. Jel\'{\i}nek and E. Steingr\'{\i}msson,
+\href{https://arxiv.org/abs/1111.5736}{\emph{Upper bounds for the Stanley--Wilf limit of 1324 and other layered patterns}}.
+Conjecture 13.
+\bibitem{cluv} A. Claesson, S. Linusson, H. Ulfarsson and E. Verkama,
+\href{https://arxiv.org/pdf/2604.01143v2}{\emph{Inversion monotonicity in subclasses of the $1324$-avoiders}}.
+Version 2, 6 November 2026.
+\bibitem{DLMF} NIST,
+\href{https://dlmf.nist.gov/27.14.E8}{\emph{Digital Library of Mathematical Functions}, equation 27.14.8}.
+\bibitem{lv} S. Linusson and E. Verkama,
+\href{https://arxiv.org/abs/2408.15075}{\emph{Enumerating 1324-avoiders with few inversions}}.
+\bibitem{meng} L. Meng,
+\href{https://arxiv.org/abs/2609.06717v2}{\emph{Residual structure and growing inversion-monotonicity regions for $1324$-avoiding permutations}}.
+Version 2, 9 September 2026.
+\bibitem{case} andyst-dev,
+\href{https://github.com/andyst-dev/conjecture-hunting/blob/17eb3bfe97e745208e5a7bf6795242b000c577a3/cases/cluv-inversion-4-4/CASE.md}{\emph{Inversion monotonicity for a family of permutation classes}}.
+Computational case note, commit \texttt{17eb3bfe}, 2 December 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,0 +1,292 @@
+\section{An estimate uniform in the two thresholds}\label{sec:norm}
+Here is the main step allowing the depth to grow. We use a real
+$0<x<1$ with $x^n\le g^{-1000}$, where $g=n+1$ and $n$ is sufficiently
+large. All series in this section are evaluated at $x$ unless displayed
+as formal series. For a signed series use
+$\|f\|_x=\sum_j |[q^j]f|x^j$. In particular $1/(1-x)\le g$.
+Polynomial losses below are deliberately generous.
+
+\begin{lemma}\label{lem:pack}
+For $0\le m,u,v\le n$,
+\[
+ H_m(u,v)(x)\le g^{60}P(x)
+ \sum_{h=0}^{\min(u,v)} x^{-h(n-m-10)_+}G(u-h,v-h)(x),
+ \qquad y_+=\max(y,0).
+\]
+\end{lemma}
+\begin{proof}
+We describe a tree of positive summands for $H$. Stop upon reaching
+a new $H$ stage of length below $n/2$ (initially or just after a residual deletion). Otherwise perform first-letter deletions
+as long as the first rank is at most the current value threshold.
+A zero rank or a zero threshold leaves a Catalan polynomial, and we stop.
+The positive ranks selected are weakly decreasing. At the first rank
+exceeding the threshold, use the recursion for $R$ and delete minima
+as long as their positive positions are at most the current position
+threshold. These positions too are weakly decreasing. At value threshold
+zero we stop with a subfamily of Catalan words. Impossible branches are
+omitted. Thresholds can always be capped at the current length for $H$,
+and the position threshold can be capped at length minus one in $R$.
+In particular an $R$ with value threshold at least length minus one
+is empty.
+
+A stage starting with rectangle $u\times v$ has thus used $t$ top
+rows with lengths the positive ranks, followed by $s$ left columns
+with heights the positive positions, measured below these rows.
+Write $a$ for the last rank (or $v$ if $t=0$), and $b$ for the last
+position (or $u-t$ if $s=0$). The columns have heights at most $u-t$,
+and $s\le a$. If the stage ends in $E_\ell(w,z)$, then $w\le b$ and
+$z\le a-s$. Use the deletion of at most four entries proved above,
+record their positions and values, and continue in
+$H_{\ell-r}(w-1,z-1)$, $r\in\{3,4\}$. This time we need both bounds
+on the thresholds. The first letter is deleted and so is the minimum,
+so each of the two old restricted subwords contains the corresponding
+new one after standardization. The residual rectangle fits immediately
+to the right of the $s$ columns and below the $t$ rows. The cost of
+this deletion is at least $2\ell-4$.
+
+Consider a branch with $e$ such residual deletions, and $T$ individual
+row and column deletions in all. Fix the dimensions, step counts, stopping
+types and the data for deleted residual entries. There are at most
+$g^{24(e+1)}$ choices for these records. For instance each stage needs
+its input length and two thresholds, $t,s,a,b$, the residual thresholds,
+at most eight deleted coordinates, a deletion size and a bounded choice
+of stopping type. Row lengths and column heights other than the recorded
+endpoints are still summed over.
+
+At a Catalan stop put $h=0$. At a short stop let $h$ be the smaller
+remaining threshold. The final factor is at most $g^h P$ by fixing the
+first $h$ letters, using inversion of permutations first if necessary.
+Every preceding row and column can now be shortened by $h$.
+The shortened lengths and heights, with empty residual diagram at the
+end, determine a single partition in $(u-h)\times(v-h)$. Indeed each
+stage now has room for its $t$ rows and $s$ columns, since a continuing
+stage leaves both residual dimensions at least $h$. Its remaining
+rectangle fits within $(b-h)\times(a-s-h)$. At a terminal stage with
+$h=0$ the same construction uses the original rows and columns.
+Successively reading the specified numbers of rows and columns,
+including zero lengths, is an inverse. Thus the summed weight is
+bounded by $x^{hT}G(u-h,v-h)$ times the terminal and residual factors.
+
+All but possibly the last residual deletion have $\ell\ge n/2$.
+Hence their total weight is at most $x^{(n-4)(e-1)_+}$, with the last
+one bounded by one. For a short stop, $n-m+T+4e>n/2$. If
+$n-m+T\ge n/4$, then
+$g^h x^{h(T+(n-m-10)_+)}\le1$ for large $n$. Otherwise $e>n/16$,
+and half of $(n-4)(e-1)$ in the exponent absorbs $g^h$ even for $h=n$.
+This also leaves at least half the exponent for $h=0$.
+Finally
+$\sum_{e\ge0}g^{24(e+1)}x^{(n-4)(e-1)_+/2}\le g^{60}$.
+This proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{lem:err}
+If $2\le i\le n-1$, then
+\[
+ \left\|\sum_{a=0}^{n-1}q^a\epsilon_n(i-1,a)\right\|_x
+ \le g^{110}x^{2n-i-10}P(x)P_{\le i}(x).
+\]
+Moreover let $W_i=\sum_{r=0}^{i-2}q^{2r+1}G(r,n-3)
+\epsilon_{n-r}(1,i-1-r)$. For $n\ge4$ we have the sharper bound
+\[
+ \left\|\sum_{a=0}^{n-1}q^a\epsilon_n(i-1,a)-W_i\right\|_x
+ \le g^{110}x^{2n-10}P(x)P_{\le i}(x).
+\]
+\end{lemma}
+\begin{proof}
+First, writing $\eta_N=\epsilon_N(0,0)$, we have
+\[
+ \|\eta_N\|_x\le g^8 x^{2N-4}P \qquad (1\le N\le n).
+\]
+Here are details for the absolute sum. The missing partitions in
+$P-A_b$ have a row $r$ of length $w$ with $r+w\ge b+1$, $1\le r\le b$.
+Let $u$ be the last row of length $w$ in the whole partition, possibly with $u>b$. Delete it and
+shorten each preceding row by one. The result is a partition, and
+$u,w$ suffice to invert the operation. The sum of $x^{u+w-1}$ for
+$u,w\ge1$ and $u+w-1\ge b$ is at most $g^4 x^b$ for $1\le b\le n$.
+Apply this estimate to the endpoint terms of \eqref{eq:cat} with
+$b=N-1\ge2$. For an interior index $2\le a\le b-1$, remove the last
+digit $w$ of the first increasing code and the initial zero of the
+second. Add $a-2$ to every remaining digit of the second and concatenate.
+This is increasing in the weak sense and reversible given $a,w$.
+Its weight is the original weight, including $a(b-a+1)$, less
+$2b-2+w$. Summing over the at most $g^2$ choices gives the assertion.
+The cases $N\le2$ are immediate.
+
+Expand the error sum by first-letter deletion, using
+\[
+ \rho_N(u,v)=\epsilon_N(u,v)-\sum_{a=0}^{v}q^a\epsilon_{N-1}(u-1,a).
+\]
+After $t$ ranks $n-1\ge a_1\ge\cdots\ge a_t=v$ we have
+$N=n+1-t$ and $u=i-t$. Stop when $u=0$ or $v=0$, taking $\eta_N$.
+The first $t-1$ ranks are then positive, and shortening these by one
+bounds their summed weight by $x^{t-1}P_{\le i}$. The combined
+exponent $2N-4+t-1$ is at least $2n-i-3$.
+At every other node retain $\rho_N(u,v)$, and continue with the
+children in its definition.
+
+Put $\bar R_M(u,v)=H_M(u,v)-\sum_{a=0}^v q^a H_{M-1}(u-1,a)$.
+For $v<M$ it equals $R_M$, while for $v\ge M$ it is
+$-\sum_{a=M}^v q^a H_{M-1}(u-1,a)$. The Gaussian identity
+\eqref{eq:S} gives
+\begin{equation}\label{eq:rho}
+ \rho_N(u,v)=\bar R_N(u,v)-\bar R_{N-1}(u,v)
+             -2q^{N-2}(q-1)P G(u-1,v).
+\end{equation}
+If $v\ge N-1$, evaluate this $\rho$ directly, still expanding the children of the original $\epsilon$. Each term, up to at most $g^{65}$ choices
+or factors, is bounded using Lemma~\ref{lem:pack} by
+\[
+ x^{N-2-h(t-1)}P\,G(u-1-h,z-h),\quad z\le v,
+ \quad 0\le h\le\min(u-1,z).
+\]
+For the explicit Gaussian take $h=0$. Indeed the lengths in the
+artificial sums are at least $N-2$. Keep the last rank $v$ for its
+weight and subtract $h+2$ from the first $t-1$ ranks.
+These shortened rows fit above the rectangle after cropping at most
+two of its rightmost columns. Recording their heights costs at most
+$g^2$, and dropping their weight only enlarges the bound.
+Here $v\ge N-1$ and $u\le N-2$, so the rows stay nonnegative.
+The resulting partition has at most $i$ rows and the extracted
+exponent is at least $N-2+v+2(t-1)\ge 2n-3$.
+
+It remains to treat $1\le v\le N-2$. By the recursion for $R$ and
+the column version of the Gaussian recurrence, at $1\le u\le N-2$
+we have
+\begin{equation}\label{eq:res}
+ \rho_N(u,v)=\sum_{b=1}^u q^b\rho_{N-1}(b,v-1)
+            +E_N(u,v)-E_{N-1}(u,v).
+\end{equation}
+After $s$ minimum deletions the positions are
+$u\ge b_1\ge\cdots\ge b_s=b\ge1$. Put $b=u$ if $s=0$.
+Write $J=N-s$ and $z=v-s$, so $J\ge2$ and $0\le z\le J-2$.
+There are three contributions to consider.
+\begin{enumerate}
+\item At $z=0$ stop with $\eta_J-\eta_{J-1}$, costing at most
+$2g^8x^{2J-6}P$.
+\item At $z>0$, $b\le J-2$, take the two residuals in
+\eqref{eq:res} and continue with its children. Each residual costs
+at most $g^{10} x^{2J-6}$ times a sum of at most three $H_m(b-1,(z-2)_+)$,
+where $m\ge J-6$. In addition to Lemma~\ref{lem:four}, delete the original value one if $z\ge2$ and it is still present. This removes at least two original values below $z$ whenever $z\ge2$.
+\item At $z>0$, $b\ge J-1$, stop with \eqref{eq:rho} at these
+parameters. Here $s\ge1$. In a nonempty $R_M(b,z)$, $M=J,J-1$,
+delete the first letter of rank $a>z$ and the letter of value $z$, together with the minimum.
+All letters larger than $a$ precede $z$, giving at least
+$a+(M-1-a)=M-1$ inversions removed. Thus we have a bound
+$g^6 x^{J-2}H_{M-3}(b-1,z-1)$, since these deletions include the first position
+and a value below the threshold. The explicit term in
+\eqref{eq:rho} costs at most $2x^{J-2}P G(b-1,z)$.
+\end{enumerate}
+By Lemma~\ref{lem:pack}, in the second and third cases the
+additional $H$ factor is bounded, up to $g^{60}$ and the sum over
+$h$, by
+\[
+ P x^{-h(t+s-1)} G(b-1-h,z'-h),
+ \qquad 0\le h\le\min(b-1,z'),\quad z'\le z .
+\]
+Indeed $m\ge J-6$. Take $h=0$ for an explicit Gaussian. In the first
+case take $h=0$ and an empty rectangle.
+
+We detail how to sum the weights of the ranks and positions without
+paying a second unrestricted partition factor. For $s\ge1$ keep the
+last rank $v$ and position $b$ for their weights. From each of the
+other $t-1$ rows and $s-1$ columns subtract $h+2$, truncating negative
+entries at zero. Discard one of these shortened columns if there is
+one, recording its height. The remaining $(s-2)_+$ columns, measured
+below the top rows, have height at most $u$. To their right put the
+Gaussian diagram, cropped if needed to height $(b-h-2)_+$ and width
+$(z-h-2)_+$. This removes at most one row and two columns. The result
+fits below the top rows because
+\[
+ (s-2)_+ + (z-h-2)_+\le (v-h-2)_+
+ \quad\text{when }v=s+z,\ z\ge h .
+\]
+The first case also fits since $h=z=0$. The construction uses at
+most $i$ rows. Reading the prescribed rows and columns and restoring
+the cropped strips reverses it, given the recorded lengths and the
+number of truncated entries in each weakly decreasing list. These
+records cost at most $g^6$. Each truncated entry was exactly $h+1$, since $v\ge h+1$ and $b\ge h+1$.
+
+For clarity about the weight, relative to subtracting $h+2$ from
+all $t+s$ entries, the final rank supplies $v-h-2\ge s-2$ in excess
+and the final position supplies $b-h-2\ge-1$. Truncation of the
+other columns loses at most $s-1$, and truncation of the other rows
+loses at most $t-1$. Thus the weight retained in the exponent after
+paying $h(t+s-1)$ is at least $2(t+s)-t-1$.
+In the third case it is at least $2(t+s)-t-2+(J-1)$,
+using $b\ge J-1$ and the spare $h$ in the exponent.
+Together with the respective factors $x^{2J-6}$ or $x^{J-2}$
+this gives exponent at least $2n-i-10$.
+
+If $s=0$ only the second case is possible. Here $z'=(v-2)_+$.
+Subtract $h+2$ from all $t$ ranks, with loss at most $t$ by
+truncation. Crop the diagram to width $(v-h-2)_+$ and put it below
+these rows. This gives the same bound. There are at most $g^5$
+choices of $t,v,s,b,h$, with all other summations accounted for by
+the partition or the recorded data. Even allowing the displayed
+factors, the three stopping rules and the choices of deleted
+coordinates, the total prefactor is at most $g^{110}$.
+
+For the sharper bound, stop also at the first rank $v=1$ if $u>0$.
+There are $r=t-1$ preceding ranks at least two, which after subtracting
+two form a partition in $r\times(n-3)$. Symmetry of $\epsilon$ gives
+exactly $W_i$ for the retained terms. At the axis stops we can now
+subtract two from each earlier rank, giving exponent at least $2n-4$.
+All remaining $\rho$ terms have $v\ge2$. In the above argument
+$h\le v-2$ whenever such a term is treated by the position expansion.
+Indeed in case two this follows from $h\le(z-2)_+$, in case three
+from $s\ge1$ and $h\le z-1$ for the $H$ factors, and elsewhere
+$h=0$. Thus no rank incurs a truncation loss. For $s\ge1$ we recover
+the full $t-1$ previously allowed for the shortened rows. For $s=0$
+we recover $t$. All extracted exponents are now at least $2n-10$,
+with the same polynomial prefactor.
+\end{proof}
+
+\begin{lemma}\label{lem:tilt}
+For all sufficiently large integers $d$, uniformly in $i\ge0$,
+there is an $x=e^{-y}$ with
+$\pi/\sqrt{6d}\le y\le\pi/\sqrt{3d}$ such that, writing
+$F=P P_{\le i}$, we have
+$x^d[q^d]F\ge c(d+1)^{-2} F(x)$ for an absolute $c>0$.
+\end{lemma}
+\begin{proof}
+Set $A=\pi^2/6$. Let $Y$ be the size of a partition with parts
+at most $i$ sampled with probability proportional to $x^{|\lambda|}$.
+Its independent geometric multiplicities give
+\[
+ \mu=\mathbb E Y=\sum_{j=1}^i\frac{j}{e^{jy}-1}\le A/y^2,\qquad
+ \operatorname{Var}(Y)=\sum_{j=1}^i\frac{j^2e^{jy}}{(e^{jy}-1)^2}
+ \le 2A/y^3 .
+\]
+For the bounds use right endpoint sums of the decreasing functions
+$r/(e^r-1)$ and $(r/(2\sinh(r/2)))^2$. Their integrals on the
+positive half-line are $A,2A$ by geometric expansion.
+Choose the unique $y$ with $A/y^2+\mu=d$, giving the stated interval.
+With probability at least $3/4$, $m=d-Y$ is within
+$2\sqrt{2A}\,y^{-3/2}$ of $A/y^2$. On this event $d/4\le m\le d$
+for large $d$ and $(\sqrt{ym}-\sqrt{A/y})^2=O(1)$ uniformly.
+Integrating $-\log(1-e^{-r})$ similarly gives $\log P(x)\le A/y$.
+The Hardy--Ramanujan formula \cite{DLMF} now gives
+$x^m p(m)/P(x)\ge c'/(d+1)$ on this event. Taking expectations
+proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of the growing low-inversion range]
+In \eqref{eq:first} the last term is nonnegative and may be dropped.
+The other main terms, extended to all ranks, sum to
+$2q^{n-1}P(P_{\le i-1}+qP_{\le i})$ by \eqref{eq:S}.
+The omitted tail of the main terms has norm at most
+$4g x^{2n-1}P P_{\le i}$. Thus Lemma~\ref{lem:err} bounds all
+possible losses by $g^{112}x^{2n-i-10}P P_{\le i}$.
+For $k\ge n-1$ put $d=k-n+1$. The main coefficient is at least
+$2[q^d]P P_{\le i}$, since $P_{\le i-1}=(1-q^i)P_{\le i}$ and
+$[q^d]P P_{\le i}$ increases weakly with $d$.
+
+Suppose $L=n-i-10>0$ and
+$k\le (L/(2000\log g))^2$. Then for large $d$, Lemma~\ref{lem:tilt}
+gives $x^L\le g^{-2000}$, hence $x^n\le g^{-1000}$ as required.
+The ratio of the loss to $[q^d]P P_{\le i}$ is at most
+$c^{-1}g^{112}(d+1)^2x^{n-i-9}=o(1)$ uniformly.
+If $d$ is bounded and $k\ge n-1$, this range forces $n-i$ to grow,
+and the exact formula \eqref{eq:mainseries} applies.
+The same formula covers the zero differences below $n-1$ when its
+cutoff permits, and stabilization covers all remaining such cases.
+\end{proof}
